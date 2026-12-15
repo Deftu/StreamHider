@@ -1,0 +1,73 @@
+package dev.deftu.streamhider.mixin;
+
+import com.llamalad7.mixinextras.injector.ModifyReturnValue;
+import dev.deftu.streamhider.Hider;
+import dev.deftu.streamhider.redact.SkinMode;
+import java.util.UUID;
+import org.spongepowered.asm.mixin.Mixin;
+import org.spongepowered.asm.mixin.Pseudo;
+import org.spongepowered.asm.mixin.Unique;
+import org.spongepowered.asm.mixin.injection.At;
+
+//? if >=1.21 {
+import net.minecraft.client.resources.DefaultPlayerSkin;
+//?} else {
+/*import net.minecraft.client.resource.skin.DefaultSkinUtils;
+*///?}
+
+@Pseudo
+@Mixin(targets = "org.polyfrost.oneconfig.api.platform.v1.internal.PlayerPlatformImpl", remap = false)
+public class OneConfigPlayerMixin {
+    @ModifyReturnValue(method = "displayName", at = @At("RETURN"))
+    private String streamhider$hideDisplayName(String name) {
+        return Hider.string(name);
+    }
+
+    @ModifyReturnValue(method = "overridesSkin", at = @At("RETURN"))
+    private boolean streamhider$overridesSkin(boolean overrides, UUID id) {
+        return overrides || streamhider$showsDefault(id);
+    }
+
+    @ModifyReturnValue(method = "displaySkinTexture", at = @At("RETURN"))
+    private String streamhider$hideSkin(String texture, UUID id) {
+        if (!streamhider$showsDefault(id)) {
+            return texture;
+        }
+
+        //? if >=1.21.9 {
+        return DefaultPlayerSkin.get(id).body().texturePath().toString();
+        //?} else if >=1.21 {
+        /*return DefaultPlayerSkin.get(id).texture().toString();
+        *///?} else {
+        /*return DefaultSkinUtils.getDefaultSkin(id).toString();
+        *///?}
+    }
+
+    @ModifyReturnValue(method = "displaySlimSkin", at = @At("RETURN"))
+    private boolean streamhider$hideModel(boolean slim, UUID id) {
+        if (!streamhider$showsDefault(id)) {
+            return slim;
+        }
+
+        //? if >=1.21 {
+        return DefaultPlayerSkin.get(id).model().name().equals("SLIM");
+        //?} else {
+        /*return "slim".equals(DefaultSkinUtils.getDefaultModelType(id));
+        *///?}
+    }
+
+    @ModifyReturnValue(method = "displayCapeTexture", at = @At("RETURN"))
+    private String streamhider$hideCape(String texture, UUID id) {
+        return streamhider$showsDefault(id) ? null : texture;
+    }
+
+    @ModifyReturnValue(method = "revision", at = @At("RETURN"))
+    private int streamhider$addRevision(int revision) {
+        return revision + Hider.INSTANCE.getRevision();
+    }
+
+    @Unique
+    private static boolean streamhider$showsDefault(UUID id) {
+        return Hider.skinFor(id, null) == SkinMode.DEFAULT;
+    }
+}

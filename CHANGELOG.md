@@ -1,0 +1,26 @@
+# Changelog
+
+All notable changes to this project will be documented in this file.
+
+The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
+and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
+
+## [Unreleased]
+
+## [1.0.0]
+
+### Added
+
+- Swaps server nicknames back to your real username, or to a custom name, everywhere text is drawn.
+- Puts your own skin back on while you're nicked. You can show a default skin instead.
+- Applies the skin options to player heads and previews in EvergreenHUD, the OneConfig menu and Essential's menus.
+- Adds nicknames to your list when a server says you're nicked.
+- Hides server addresses, IP addresses, lobby IDs, coordinates and your computer's username.
+- Removes location lines from the F3 screen.
+- Hides the same things in OneConfig HUDs, EvergreenHUD included, and swaps your name and head in the OneConfig menu.
+- Hides coordinates in Xaero's Minimap and JourneyMap waypoint editors, and in waypoints shared from Xaero's Minimap.
+- Hides your other accounts, and can give other players numbered names and default skins.
+- Can hide private messages and party or guild chat.
+- Shows stars for passwords you type after /login, /register and similar commands.
+- Editors for your nicknames, other accounts and your own hiding rules, with a box to test rules.
+- A toggle key (F10 by default) and an option to hide only while streaming software is open.

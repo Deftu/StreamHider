@@ -1,0 +1,76 @@
+package dev.deftu.streamhider.mixin;
+
+import com.llamalad7.mixinextras.injector.ModifyReturnValue;
+import dev.deftu.streamhider.Hider;
+import dev.deftu.streamhider.redact.SkinMode;
+import java.util.UUID;
+import org.spongepowered.asm.mixin.Mixin;
+import org.spongepowered.asm.mixin.Unique;
+import org.spongepowered.asm.mixin.injection.At;
+
+//? if >=1.21.9 {
+import net.minecraft.client.player.AbstractClientPlayer;
+import net.minecraft.client.resources.DefaultPlayerSkin;
+import net.minecraft.world.entity.player.PlayerSkin;
+//?} else if >=1.21 {
+/*import net.minecraft.client.player.AbstractClientPlayer;
+import net.minecraft.client.resources.DefaultPlayerSkin;
+import net.minecraft.client.resources.PlayerSkin;
+*///?} else {
+/*import com.llamalad7.mixinextras.injector.wrapmethod.WrapMethod;
+import com.llamalad7.mixinextras.injector.wrapoperation.Operation;
+import net.minecraft.client.entity.living.player.ClientPlayerEntity;
+import net.minecraft.client.resource.skin.DefaultSkinUtils;
+import net.minecraft.resource.Identifier;
+*///?}
+
+// Skin and cosmetic mods change the player's skin after the player list hands it over. PolyPlus,
+// for one, puts back the skin you set in OneClient at priority 1500. Running later keeps a
+// default skin default.
+//? if >=1.21 {
+@Mixin(value = AbstractClientPlayer.class, priority = 2000)
+public abstract class ClientPlayerSkinMixin {
+    @ModifyReturnValue(method = "getSkin", at = @At("RETURN"))
+    private PlayerSkin streamhider$keepDefaultSkin(PlayerSkin skin) {
+        AbstractClientPlayer self = (AbstractClientPlayer) (Object) this;
+        UUID id = self.getUUID();
+        //? if >=1.21.9 {
+        String name = self.getGameProfile().name();
+        //?} else {
+        /*String name = self.getGameProfile().getName();
+        *///?}
+        return Hider.skinFor(id, name) == SkinMode.DEFAULT ? DefaultPlayerSkin.get(id) : skin;
+    }
+}
+//?} else {
+/*@Mixin(value = ClientPlayerEntity.class, priority = 2000)
+public abstract class ClientPlayerSkinMixin {
+    @ModifyReturnValue(method = "getSkinTextureLocation()Lnet/minecraft/resource/Identifier;", at = @At("RETURN"))
+    private Identifier streamhider$keepDefaultSkin(Identifier skin) {
+        return this.streamhider$showsDefault() ? DefaultSkinUtils.getDefaultSkin(this.streamhider$id()) : skin;
+    }
+
+    @ModifyReturnValue(method = "getModelType", at = @At("RETURN"))
+    private String streamhider$keepDefaultModel(String model) {
+        return this.streamhider$showsDefault() ? DefaultSkinUtils.getDefaultModelType(this.streamhider$id()) : model;
+    }
+
+    // PolyPlus wraps this whole method for its capes, so only a wrapper of our own runs after it.
+    @WrapMethod(method = "getCapeTextureLocation")
+    private Identifier streamhider$hideCape(Operation<Identifier> original) {
+        Identifier cape = original.call();
+        return this.streamhider$showsDefault() ? null : cape;
+    }
+
+    @Unique
+    private UUID streamhider$id() {
+        return ((ClientPlayerEntity) (Object) this).getUuid();
+    }
+
+    @Unique
+    private boolean streamhider$showsDefault() {
+        ClientPlayerEntity self = (ClientPlayerEntity) (Object) this;
+        return Hider.skinFor(self.getUuid(), self.getGameProfile().getName()) == SkinMode.DEFAULT;
+    }
+}
+*///?}

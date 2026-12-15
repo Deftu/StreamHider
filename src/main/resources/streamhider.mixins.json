@@ -1,0 +1,31 @@
+{
+  "required": true,
+  "compatibilityLevel": "${java}",
+  "minVersion": "0.8",
+  "package": "dev.deftu.streamhider.mixin",
+  "injectors": {
+    "defaultRequire": 1
+  },
+  "client": [
+    "ChatPasswordMixin",
+    "ClientPlayerSkinMixin",
+    "DebugOverlayMixin",
+    "DirectJoinAddressMixin",
+    "EssentialAvatarMixin",
+    "EvergreenPositionMixin",
+    "FontMixin",
+    "GuiTextMixin",
+    "ManageServerAddressMixin",
+    "OneConfigHeadMixin",
+    "OneConfigHudLinesMixin",
+    "OneConfigHudTextMixin",
+    "OneConfigPlayerMixin",
+    "OneConfigShellMixin",
+    "PlayerInfoMixin",
+    "PolyComposeFacesMixin",
+    "PolyPlusNameplateMixin",
+    "StringSplitterMixin",
+    "TextFieldMaskMixin",
+    "WaypointFieldsMixin"
+  ]
+}
