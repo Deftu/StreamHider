@@ -5,7 +5,7 @@ mod.version = "1.0.0"
 mod.description = "Hides your name, other players, server addresses, coordinates and lobby IDs while you stream."
 
 deps.fabric_loader = "0.19.3"
-deps.oneconfig = "1.11.0"
+deps.oneconfig = "1.12.1"
 
 loomx.loom_version = "1.19-SNAPSHOT"
 
@@ -40,4 +40,3 @@ mod.mc_releases = ["26.3"]
 ["26.4"]
 mod.mc_compat = "~26.4"
 mod.mc_releases = ["26.4"]
-deps.oneconfig = "1.11.2"

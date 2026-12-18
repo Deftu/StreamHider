@@ -1,4 +1,4 @@
-@file:OptIn(ExperimentalOneConfigUiApi::class, ExperimentalLayoutApi::class)
+@file:OptIn(ExperimentalOneConfigUiApi::class, ExperimentalLayoutApi::class, ExperimentalDesignUiApi::class)
 
 package dev.deftu.streamhider.config.editor
 
@@ -18,14 +18,15 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.unit.dp
 import dev.deftu.streamhider.redact.CustomRules
+import org.polyfrost.design.ui.ExperimentalDesignUiApi
+import org.polyfrost.design.ui.components.Chip
+import org.polyfrost.design.ui.components.ControlStyle
+import org.polyfrost.design.ui.components.Text
+import org.polyfrost.design.ui.components.TextButton
+import org.polyfrost.design.ui.components.TextField
+import org.polyfrost.design.ui.theme.PolyTheme
 import org.polyfrost.oneconfig.api.config.v1.Property
 import org.polyfrost.oneconfig.api.ui.v1.ExperimentalOneConfigUiApi
-import org.polyfrost.oneconfig.api.ui.v1.components.Chip
-import org.polyfrost.oneconfig.api.ui.v1.components.ControlStyle
-import org.polyfrost.oneconfig.api.ui.v1.components.Text
-import org.polyfrost.oneconfig.api.ui.v1.components.TextButton
-import org.polyfrost.oneconfig.api.ui.v1.components.TextField
-import org.polyfrost.oneconfig.api.ui.v1.theme.OneConfigTheme
 
 private val USERNAME = Regex("[A-Za-z0-9_]{1,16}")
 
@@ -33,7 +34,7 @@ private val USERNAME = Regex("[A-Za-z0-9_]{1,16}")
 fun NameListEditor(prop: Property<*>, placeholder: String, empty: String) {
     val names = rememberStoredText(prop, CustomRules::names, CustomRules::encodeNames)
     var input by remember(prop) { mutableStateOf("") }
-    val theme = OneConfigTheme.current
+    val theme = PolyTheme.current
     val spacing = theme.spacing
 
     fun isDuplicate(name: String): Boolean = names.value.any { it.equals(name, ignoreCase = true) }
@@ -52,7 +53,7 @@ fun NameListEditor(prop: Property<*>, placeholder: String, empty: String) {
 
     Column(Modifier.fillMaxWidth(), verticalArrangement = Arrangement.spacedBy(spacing.m)) {
         if (names.value.isEmpty()) {
-            Text(empty, Modifier, theme.textColorSecondary, OneConfigTheme.typography.small)
+            Text(empty, Modifier, theme.textColorSecondary, PolyTheme.typography.small)
         } else {
             FlowRow(horizontalArrangement = Arrangement.spacedBy(spacing.s), verticalArrangement = Arrangement.spacedBy(spacing.s)) {
                 for (name in names.value) {
@@ -73,8 +74,8 @@ fun NameListEditor(prop: Property<*>, placeholder: String, empty: String) {
             )
             TextButton("Add", "plus", { add() }, style = ControlStyle.Primary, enabled = valid && !duplicate)
             when {
-                candidate.isNotEmpty() && !valid -> Text("Usernames use letters, numbers and _ only.", Modifier, theme.error, OneConfigTheme.typography.small)
-                duplicate -> Text("Already on the list.", Modifier, theme.textColorSecondary, OneConfigTheme.typography.small)
+                candidate.isNotEmpty() && !valid -> Text("Usernames use letters, numbers and _ only.", Modifier, theme.error, PolyTheme.typography.small)
+                duplicate -> Text("Already on the list.", Modifier, theme.textColorSecondary, PolyTheme.typography.small)
             }
         }
     }

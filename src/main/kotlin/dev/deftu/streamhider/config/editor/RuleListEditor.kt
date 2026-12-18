@@ -1,4 +1,4 @@
-@file:OptIn(ExperimentalOneConfigUiApi::class)
+@file:OptIn(ExperimentalOneConfigUiApi::class, ExperimentalDesignUiApi::class)
 
 package dev.deftu.streamhider.config.editor
 
@@ -21,19 +21,20 @@ import dev.deftu.streamhider.config.StreamHiderConfig
 import dev.deftu.streamhider.redact.CustomRules
 import dev.deftu.streamhider.redact.LegacyText
 import dev.deftu.streamhider.redact.RuleSet
+import org.polyfrost.design.ui.ExperimentalDesignUiApi
+import org.polyfrost.design.ui.components.Chip
+import org.polyfrost.design.ui.components.ControlSize
+import org.polyfrost.design.ui.components.ControlStyle
+import org.polyfrost.design.ui.components.IconButton
+import org.polyfrost.design.ui.components.LabeledField
+import org.polyfrost.design.ui.components.SurfaceKind
+import org.polyfrost.design.ui.components.Text
+import org.polyfrost.design.ui.components.TextButton
+import org.polyfrost.design.ui.components.TextField
+import org.polyfrost.design.ui.components.themedSurface
+import org.polyfrost.design.ui.theme.PolyTheme
 import org.polyfrost.oneconfig.api.config.v1.Property
 import org.polyfrost.oneconfig.api.ui.v1.ExperimentalOneConfigUiApi
-import org.polyfrost.oneconfig.api.ui.v1.components.Chip
-import org.polyfrost.oneconfig.api.ui.v1.components.ControlSize
-import org.polyfrost.oneconfig.api.ui.v1.components.ControlStyle
-import org.polyfrost.oneconfig.api.ui.v1.components.IconButton
-import org.polyfrost.oneconfig.api.ui.v1.components.LabeledField
-import org.polyfrost.oneconfig.api.ui.v1.components.SurfaceKind
-import org.polyfrost.oneconfig.api.ui.v1.components.Text
-import org.polyfrost.oneconfig.api.ui.v1.components.TextButton
-import org.polyfrost.oneconfig.api.ui.v1.components.TextField
-import org.polyfrost.oneconfig.api.ui.v1.components.themedSurface
-import org.polyfrost.oneconfig.api.ui.v1.theme.OneConfigTheme
 
 private class RuleRow(val id: Int, val entry: CustomRules.Entry)
 
@@ -46,7 +47,7 @@ private fun encodeRows(rows: List<RuleRow>): String = CustomRules.encode(rows.ma
 @Composable
 fun RuleListEditor(prop: Property<*>) {
     val rules = rememberStoredText(prop, ::rows, ::encodeRows)
-    val theme = OneConfigTheme.current
+    val theme = PolyTheme.current
     val spacing = theme.spacing
     val hiddenText = StreamHiderConfig.hiddenText.ifBlank { "[hidden]" }
 
@@ -56,7 +57,7 @@ fun RuleListEditor(prop: Property<*>) {
 
     Column(Modifier.fillMaxWidth(), verticalArrangement = Arrangement.spacedBy(spacing.m)) {
         if (rules.value.isEmpty()) {
-            Text("Nothing here yet. Add your real name, socials, your town or anything else you don't want on stream.", Modifier, theme.textColorSecondary, OneConfigTheme.typography.small)
+            Text("Nothing here yet. Add your real name, socials, your town or anything else you don't want on stream.", Modifier, theme.textColorSecondary, PolyTheme.typography.small)
         }
 
         for (row in rules.value) {
@@ -80,7 +81,7 @@ fun RuleListEditor(prop: Property<*>) {
 
 @Composable
 private fun RuleCard(entry: CustomRules.Entry, hiddenText: String, onChange: (CustomRules.Entry) -> Unit, onRemove: () -> Unit) {
-    val theme = OneConfigTheme.current
+    val theme = PolyTheme.current
     val spacing = theme.spacing
     val error = entry.error
     Column(
@@ -95,27 +96,27 @@ private fun RuleCard(entry: CustomRules.Entry, hiddenText: String, onChange: (Cu
                 placeholder = if (entry.regex) "Regex, like \\d{3}-\\d{4}" else "Text to hide",
                 invalid = error != null,
             )
-            Text("becomes", Modifier, theme.textColorSecondary, OneConfigTheme.typography.small)
+            Text("becomes", Modifier, theme.textColorSecondary, PolyTheme.typography.small)
             TextField(entry.replacement, { onChange(entry.copy(replacement = it.replace("=>", ""))) }, Modifier.width(140.dp), placeholder = hiddenText)
             Chip("Regex", entry.regex, { onChange(entry.copy(regex = !entry.regex)) }, contentDescription = "Treat this as a regex")
             IconButton("trash", "Remove rule", onRemove, size = ControlSize.Compact, danger = true)
         }
         if (error != null) {
-            Text("This regex won't work: $error", Modifier, theme.error, OneConfigTheme.typography.small)
+            Text("This regex won't work: $error", Modifier, theme.error, PolyTheme.typography.small)
         }
     }
 }
 
 @Composable
 private fun RulePreview(source: String, hiddenText: String) {
-    val theme = OneConfigTheme.current
+    val theme = PolyTheme.current
     var sample by remember { mutableStateOf("") }
     val parsed = remember(source, hiddenText) { CustomRules.parse(source, hiddenText) }
     val ruleSet = remember(parsed) { RuleSet(literals = parsed.literals, patterns = parsed.patterns) }
     LabeledField("Try your rules") {
         TextField(sample, { sample = it }, Modifier.fillMaxWidth(), placeholder = "Type something to see what viewers would see")
         if (sample.isNotEmpty()) {
-            Text(LegacyText.redact(sample, ruleSet), Modifier.padding(top = theme.spacing.s), theme.textColor, OneConfigTheme.typography.label)
+            Text(LegacyText.redact(sample, ruleSet), Modifier.padding(top = theme.spacing.s), theme.textColor, PolyTheme.typography.label)
         }
     }
 }
