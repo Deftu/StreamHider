@@ -69,6 +69,7 @@ object StyledText {
 
         private val slots = arrayOfNulls<Entry>(256)
 
+        // An entry's result is only ever stored with a source of the same type.
         @Suppress("UNCHECKED_CAST")
         fun get(source: T, rewritten: Rewritten): T? {
             val entry = slots[slot(source)] ?: return null

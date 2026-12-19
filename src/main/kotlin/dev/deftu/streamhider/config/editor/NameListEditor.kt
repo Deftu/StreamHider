@@ -31,7 +31,7 @@ import org.polyfrost.oneconfig.api.ui.v1.ExperimentalOneConfigUiApi
 private val USERNAME = Regex("[A-Za-z0-9_]{1,16}")
 
 @Composable
-fun NameListEditor(prop: Property<*>, placeholder: String, empty: String) {
+fun NameListEditor(prop: Property<*>, placeholder: String, empty: String, modifier: Modifier = Modifier) {
     val names = rememberStoredText(prop, CustomRules::names, CustomRules::encodeNames)
     var input by remember(prop) { mutableStateOf("") }
     val theme = PolyTheme.current
@@ -51,7 +51,7 @@ fun NameListEditor(prop: Property<*>, placeholder: String, empty: String) {
     val valid = USERNAME.matches(candidate)
     val duplicate = isDuplicate(candidate)
 
-    Column(Modifier.fillMaxWidth(), verticalArrangement = Arrangement.spacedBy(spacing.m)) {
+    Column(modifier.fillMaxWidth(), verticalArrangement = Arrangement.spacedBy(spacing.m)) {
         if (names.value.isEmpty()) {
             Text(empty, Modifier, theme.textColorSecondary, PolyTheme.typography.small)
         } else {

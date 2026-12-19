@@ -18,7 +18,7 @@ import net.minecraft.client.resources.PlayerSkin
 import com.mojang.authlib.minecraft.MinecraftProfileTexture
 import net.minecraft.client.Minecraft
 import net.minecraft.client.resource.skin.SkinManager
-import net.minecraft.resource.Identifier
+import net.minecraft.resources.ResourceLocation
 *///?}
 
 object OwnSkin {
@@ -56,7 +56,7 @@ object OwnSkin {
 
     @JvmStatic
     @Volatile
-    var skin: Identifier? = null
+    var skin: ResourceLocation? = null
         private set
 
     @JvmStatic
@@ -66,7 +66,7 @@ object OwnSkin {
 
     @JvmStatic
     @Volatile
-    var cape: Identifier? = null
+    var cape: ResourceLocation? = null
         private set
 
     @JvmStatic

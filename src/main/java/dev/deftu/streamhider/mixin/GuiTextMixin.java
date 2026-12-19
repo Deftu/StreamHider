@@ -10,7 +10,7 @@ import dev.deftu.streamhider.game.StyledText;
 import net.minecraft.client.gui.Font;
 import net.minecraft.util.FormattedCharSequence;
 //?} else {
-/*import net.minecraft.client.render.TextRenderer;
+/*import net.minecraft.client.gui.Font;
 import org.spongepowered.asm.mixin.injection.At;
 import org.spongepowered.asm.mixin.injection.ModifyVariable;
 *///?}
@@ -29,7 +29,7 @@ import net.minecraft.client.gui.GuiGraphicsExtractor;
 @Mixin(value = GuiGraphics.class, priority = 2000)
 *///?} else {
 /*// The lower priority swaps the text in before a cancelling inject at the head of draw.
-@Mixin(value = TextRenderer.class, priority = 900)
+@Mixin(value = Font.class, priority = 900)
 *///?}
 public class GuiTextMixin {
     //? if >=26 {

@@ -5,20 +5,18 @@ import org.spongepowered.asm.mixin.Mixin;
 import org.spongepowered.asm.mixin.injection.At;
 import org.spongepowered.asm.mixin.injection.ModifyVariable;
 
+import net.minecraft.client.gui.Font;
 //? if >=1.21 {
 import dev.deftu.streamhider.game.StyledText;
-import net.minecraft.client.gui.Font;
 import net.minecraft.util.FormattedCharSequence;
-//?} else {
-/*import net.minecraft.client.render.TextRenderer;
-*///?}
+//?}
 
 //? if >=1.21 {
 @Mixin(Font.class)
 //?} else {
-/*// Argentum answers getWidth from a cancelling HEAD inject. A lower priority puts the hidden
+/*// Argentum answers width from a cancelling HEAD inject. A lower priority puts the hidden
 // text in place before it measures.
-@Mixin(value = TextRenderer.class, priority = 900)
+@Mixin(value = Font.class, priority = 900)
 *///?}
 public class FontMixin {
     //? if >=1.21.6 {
@@ -38,7 +36,7 @@ public class FontMixin {
         return Hider.string(text);
     }
 
-    @ModifyVariable(method = "getWidth(Ljava/lang/String;)I", at = @At("HEAD"), argsOnly = true)
+    @ModifyVariable(method = "width(Ljava/lang/String;)I", at = @At("HEAD"), argsOnly = true)
     private String streamhider$hideMeasured(String text) {
         return Hider.string(text);
     }

@@ -33,10 +33,10 @@ public class StringSplitterMixin {
     }
 }
 //?} else {
-/*import net.minecraft.client.render.TextRenderer;
+/*import net.minecraft.client.gui.Font;
 import org.spongepowered.asm.mixin.Mixin;
 
-@Mixin(TextRenderer.class)
+@Mixin(Font.class)
 public class StringSplitterMixin {
 }
 *///?}

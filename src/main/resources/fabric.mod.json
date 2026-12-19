@@ -23,6 +23,7 @@
             }
         ]
     },
+    "accessWidener": "streamhider.ct",
     "mixins": [
         "streamhider.mixins.json"
     ],
@@ -32,7 +33,7 @@
         "java": ">=${java_version}",
         "fabric-language-kotlin": "*",
         "oneconfigv1": ">=${oneconfig_version}",
-        "polycompose": ">=3.0.0"
+        "polycompose": ">=3.2.1"
     },
     "breaks": {
         "polyplus": "<2.6.2"

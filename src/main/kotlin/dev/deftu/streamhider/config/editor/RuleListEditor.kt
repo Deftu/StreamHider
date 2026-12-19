@@ -45,7 +45,7 @@ private fun rows(source: String): List<RuleRow> = CustomRules.entries(source).ma
 private fun encodeRows(rows: List<RuleRow>): String = CustomRules.encode(rows.map { it.entry })
 
 @Composable
-fun RuleListEditor(prop: Property<*>) {
+fun RuleListEditor(prop: Property<*>, modifier: Modifier = Modifier) {
     val rules = rememberStoredText(prop, ::rows, ::encodeRows)
     val theme = PolyTheme.current
     val spacing = theme.spacing
@@ -55,7 +55,7 @@ fun RuleListEditor(prop: Property<*>) {
         rules.commit(rules.value.map { if (it.id == id) RuleRow(id, entry) else it })
     }
 
-    Column(Modifier.fillMaxWidth(), verticalArrangement = Arrangement.spacedBy(spacing.m)) {
+    Column(modifier.fillMaxWidth(), verticalArrangement = Arrangement.spacedBy(spacing.m)) {
         if (rules.value.isEmpty()) {
             Text("Nothing here yet. Add your real name, socials, your town or anything else you don't want on stream.", Modifier, theme.textColorSecondary, PolyTheme.typography.small)
         }

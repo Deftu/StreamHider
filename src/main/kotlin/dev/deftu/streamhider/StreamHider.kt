@@ -28,9 +28,8 @@ import org.polyfrost.oneconfig.api.ui.v1.page.OneConfigDestination
 import org.polyfrost.oneconfig.api.ui.v1.page.OneConfigPages
 
 object StreamHider : ClientModInitializer {
-    const val NAME = "@MOD_NAME@"
-    const val ID = "@MOD_ID@"
-    const val VERSION = "@MOD_VERSION@"
+    const val NAME = "Stream Hider"
+    const val ID = "streamhider"
     const val ICON = "/assets/streamhider/streamhider.svg"
 
     private const val REFRESH_TICKS = 10
@@ -157,8 +156,16 @@ object StreamHider : ClientModInitializer {
     private fun registerCommands() {
         CommandManager.register(
             CommandManager.literal(ID)
-                .executes { OneConfigUI.open(OneConfigDestination.ModConfig(OneConfigPages.modConfig(StreamHiderConfig.id))); 1 }
-                .then(CommandManager.literal("toggle").executes { toggle(); 1 })
+                .executes {
+                    OneConfigUI.open(OneConfigDestination.ModConfig(OneConfigPages.modConfig(StreamHiderConfig.id)))
+                    1
+                }
+                .then(
+                    CommandManager.literal("toggle").executes {
+                        toggle()
+                        1
+                    }
+                )
         )
     }
 }

@@ -43,7 +43,7 @@ object GameState {
         //? if >=1.21 {
         minecraft.connection?.onlinePlayers?.mapNotNull { it.profile.name }.orEmpty()
         //?} else {
-        /*minecraft.getNetworkHandler()?.getOnlinePlayers()?.mapNotNull { it.getProfile().getName() }.orEmpty()
+        /*minecraft.connection?.onlinePlayers?.mapNotNull { it.getProfile().getName() }.orEmpty()
         *///?}
 
     fun isListed(info: Any, id: UUID): Boolean =
@@ -54,11 +54,7 @@ object GameState {
         *///?}
 
     fun currentAddress(): String? =
-        //? if >=1.21 {
         minecraft.currentServer?.ip
-        //?} else {
-        /*minecraft.getCurrentServerEntry()?.ip
-        *///?}
 
     fun lastTypedAddress(): String? =
         //? if >=1.21 {
@@ -85,14 +81,10 @@ object GameState {
         //?} else if >=1.21 {
         /*minecraft.gui.chat.rescaleChat()
         *///?} else {
-        /*minecraft.gui.getChat().reset()
+        /*minecraft.gui.getChat().rescaleChat()
         *///?}
     }
 
     private fun gameDirectory(): File =
-        //? if >=1.21 {
         minecraft.gameDirectory
-        //?} else {
-        /*minecraft.gameDir
-        *///?}
 }
