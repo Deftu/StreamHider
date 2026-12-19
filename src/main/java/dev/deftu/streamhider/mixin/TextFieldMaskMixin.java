@@ -11,19 +11,10 @@ import org.spongepowered.asm.mixin.Unique;
 import org.spongepowered.asm.mixin.injection.At;
 import org.spongepowered.asm.mixin.injection.ModifyArg;
 
-//? if >=1.21 {
 import net.minecraft.client.gui.Font;
 import net.minecraft.client.gui.components.EditBox;
-//?} else {
-/*import net.minecraft.client.gui.widget.TextFieldWidget;
-import net.minecraft.client.render.TextRenderer;
-*///?}
 
-//? if >=1.21 {
 @Mixin(EditBox.class)
-//?} else {
-/*@Mixin(TextFieldWidget.class)
-*///?}
 public abstract class TextFieldMaskMixin implements MaskedField {
     //? if >=1.21 {
     @Shadow
@@ -106,48 +97,48 @@ public abstract class TextFieldMaskMixin implements MaskedField {
     @WrapOperation(method = "*", at = @At(value = "INVOKE", target = "Lnet/minecraft/client/gui/Font;plainSubstrByWidth(Ljava/lang/String;I)Ljava/lang/String;"))
     private String streamhider$fitMasked(Font font, String text, int width, Operation<String> original) {
         String masked = this.streamhider$maskedMeasure(text);
-        if (masked == text) return original.call(font, text, width);
+        if (masked.equals(text)) return original.call(font, text, width);
         return this.streamhider$fit(text, original.call(font, masked, width), false);
     }
 
     @WrapOperation(method = "*", at = @At(value = "INVOKE", target = "Lnet/minecraft/client/gui/Font;plainSubstrByWidth(Ljava/lang/String;IZ)Ljava/lang/String;"))
     private String streamhider$fitMaskedTail(Font font, String text, int width, boolean tail, Operation<String> original) {
         String masked = this.streamhider$maskedMeasure(text);
-        if (masked == text) return original.call(font, text, width, tail);
+        if (masked.equals(text)) return original.call(font, text, width, tail);
         return this.streamhider$fit(text, original.call(font, masked, width, tail), tail);
     }
 
     //?} else {
     /*// Stars are measured too, so the cursor and selection line up with what's drawn.
-    @ModifyArg(method = "*", at = @At(value = "INVOKE", target = "Lnet/minecraft/client/render/TextRenderer;getWidth(Ljava/lang/String;)I"))
+    @ModifyArg(method = "*", at = @At(value = "INVOKE", target = "Lnet/minecraft/client/gui/Font;width(Ljava/lang/String;)I"))
     private String streamhider$measureMasked(String text) {
         return this.streamhider$maskedMeasure(text);
     }
 
     // Wrapped rather than split into @ModifyArg calls: the fitted stars have to be mapped back
     // onto the real text, which needs both the argument and the result.
-    @WrapOperation(method = "*", at = @At(value = "INVOKE", target = "Lnet/minecraft/client/render/TextRenderer;trim(Ljava/lang/String;I)Ljava/lang/String;"))
-    private String streamhider$fitMasked(TextRenderer renderer, String text, int width, Operation<String> original) {
+    @WrapOperation(method = "*", at = @At(value = "INVOKE", target = "Lnet/minecraft/client/gui/Font;trim(Ljava/lang/String;I)Ljava/lang/String;"))
+    private String streamhider$fitMasked(Font renderer, String text, int width, Operation<String> original) {
         String masked = this.streamhider$maskedMeasure(text);
-        if (masked == text) return original.call(renderer, text, width);
+        if (masked.equals(text)) return original.call(renderer, text, width);
         return this.streamhider$fit(text, original.call(renderer, masked, width), false);
     }
 
-    @WrapOperation(method = "*", at = @At(value = "INVOKE", target = "Lnet/minecraft/client/render/TextRenderer;trim(Ljava/lang/String;IZ)Ljava/lang/String;"))
-    private String streamhider$fitMaskedTail(TextRenderer renderer, String text, int width, boolean tail, Operation<String> original) {
+    @WrapOperation(method = "*", at = @At(value = "INVOKE", target = "Lnet/minecraft/client/gui/Font;trim(Ljava/lang/String;IZ)Ljava/lang/String;"))
+    private String streamhider$fitMaskedTail(Font renderer, String text, int width, boolean tail, Operation<String> original) {
         String masked = this.streamhider$maskedMeasure(text);
-        if (masked == text) return original.call(renderer, text, width, tail);
+        if (masked.equals(text)) return original.call(renderer, text, width, tail);
         return this.streamhider$fit(text, original.call(renderer, masked, width, tail), tail);
     }
 
     // The first call draws from the first visible character, the second from the cursor. The
     // third is the "_" cursor, which stays as it is.
-    @ModifyArg(method = "render", at = @At(value = "INVOKE", target = "Lnet/minecraft/client/render/TextRenderer;drawWithShadow(Ljava/lang/String;FFI)I", ordinal = 0), index = 0)
+    @ModifyArg(method = "render", at = @At(value = "INVOKE", target = "Lnet/minecraft/client/gui/Font;drawWithShadow(Ljava/lang/String;FFI)I", ordinal = 0), index = 0)
     private String streamhider$drawMaskedBefore(String text) {
         return this.streamhider$masked(text, this.firstCharacterIndex);
     }
 
-    @ModifyArg(method = "render", at = @At(value = "INVOKE", target = "Lnet/minecraft/client/render/TextRenderer;drawWithShadow(Ljava/lang/String;FFI)I", ordinal = 1), index = 0)
+    @ModifyArg(method = "render", at = @At(value = "INVOKE", target = "Lnet/minecraft/client/gui/Font;drawWithShadow(Ljava/lang/String;FFI)I", ordinal = 1), index = 0)
     private String streamhider$drawMaskedAfter(String text) {
         return this.streamhider$masked(text, this.selectionStart);
     }

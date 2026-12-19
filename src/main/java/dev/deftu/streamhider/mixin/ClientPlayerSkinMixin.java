@@ -21,7 +21,7 @@ import net.minecraft.client.resources.PlayerSkin;
 import com.llamalad7.mixinextras.injector.wrapoperation.Operation;
 import net.minecraft.client.entity.living.player.ClientPlayerEntity;
 import net.minecraft.client.resource.skin.DefaultSkinUtils;
-import net.minecraft.resource.Identifier;
+import net.minecraft.resources.ResourceLocation;
 *///?}
 
 // Skin and cosmetic mods change the player's skin after the player list hands it over. PolyPlus,
@@ -45,8 +45,8 @@ public abstract class ClientPlayerSkinMixin {
 //?} else {
 /*@Mixin(value = ClientPlayerEntity.class, priority = 2000)
 public abstract class ClientPlayerSkinMixin {
-    @ModifyReturnValue(method = "getSkinTextureLocation()Lnet/minecraft/resource/Identifier;", at = @At("RETURN"))
-    private Identifier streamhider$keepDefaultSkin(Identifier skin) {
+    @ModifyReturnValue(method = "getSkinTextureLocation()Lnet/minecraft/resources/ResourceLocation;", at = @At("RETURN"))
+    private ResourceLocation streamhider$keepDefaultSkin(ResourceLocation skin) {
         return this.streamhider$showsDefault() ? DefaultSkinUtils.getDefaultSkin(this.streamhider$id()) : skin;
     }
 
@@ -57,8 +57,8 @@ public abstract class ClientPlayerSkinMixin {
 
     // PolyPlus wraps this whole method for its capes, so only a wrapper of our own runs after it.
     @WrapMethod(method = "getCapeTextureLocation")
-    private Identifier streamhider$hideCape(Operation<Identifier> original) {
-        Identifier cape = original.call();
+    private ResourceLocation streamhider$hideCape(Operation<ResourceLocation> original) {
+        ResourceLocation cape = original.call();
         return this.streamhider$showsDefault() ? null : cape;
     }
 

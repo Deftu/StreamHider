@@ -87,27 +87,27 @@ class RuleSet(
 }
 
 private class NameTable(names: Map<String, String>) {
-    private val mask: Int
-    private val keys: Array<String?>
-    private val values: Array<String?>
-    private val shortest: Int
-    private val longest: Int
+    private val mask = (Integer.highestOneBit(maxOf(names.size * 2, 2) - 1) shl 1) - 1
+    private val keys = arrayOfNulls<String>(mask + 1)
+    private val values = arrayOfNulls<String>(mask + 1)
+    private val shortest = names.keys.minOfOrNull { it.length } ?: 0
+    private val longest = names.keys.maxOfOrNull { it.length } ?: 0
 
     val isEmpty: Boolean = names.isEmpty()
 
     init {
-        mask = (Integer.highestOneBit(maxOf(names.size * 2, 2) - 1) shl 1) - 1
-        keys = arrayOfNulls(mask + 1)
-        values = arrayOfNulls(mask + 1)
         for ((name, replacement) in names) {
             val key = name.lowercase()
-            var slot = hash(key, 0, key.length) and mask
-            while (keys[slot] != null && keys[slot] != key) slot = (slot + 1) and mask
+            val slot = slotFor(key)
             keys[slot] = key
             values[slot] = replacement
         }
-        shortest = names.keys.minOfOrNull { it.length } ?: 0
-        longest = names.keys.maxOfOrNull { it.length } ?: 0
+    }
+
+    private fun slotFor(key: String): Int {
+        var slot = hash(key, 0, key.length) and mask
+        while (keys[slot] != null && keys[slot] != key) slot = (slot + 1) and mask
+        return slot
     }
 
     fun get(text: String, start: Int, end: Int): String? {

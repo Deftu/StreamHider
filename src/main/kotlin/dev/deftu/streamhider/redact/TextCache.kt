@@ -60,8 +60,9 @@ class TextCache<V : Any>(private val generationSize: Int = 1024) {
             }
         }
 
-        fun keyAt(slot: Int): String = keys[slot]!!
+        fun keyAt(slot: Int): String = checkNotNull(keys[slot])
 
+        // The cache only ever stores values of its own type.
         @Suppress("UNCHECKED_CAST")
         fun <V> valueAt(slot: Int): V = values[slot] as V
 

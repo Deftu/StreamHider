@@ -6,5 +6,5 @@ fun interface FieldMask {
 }
 
 interface MaskedField {
-    fun `streamhider$setMask`(mask: FieldMask)
+    fun `streamhider$setMask`(mask: FieldMask): Unit = throw AssertionError()
 }
