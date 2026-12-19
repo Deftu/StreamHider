@@ -1,7 +1,6 @@
 package dev.deftu.streamhider.mixin;
 
 import dev.deftu.streamhider.Hider;
-import dev.deftu.streamhider.game.MaskedField;
 import org.spongepowered.asm.mixin.Mixin;
 import org.spongepowered.asm.mixin.Shadow;
 import org.spongepowered.asm.mixin.injection.At;
@@ -16,7 +15,7 @@ import net.minecraft.client.gui.screens.ManageServerScreen;
 import net.minecraft.client.gui.screens.EditServerScreen;
 *///?} else {
 /*import net.minecraft.client.gui.screen.menu.multiplayer.AddServerScreen;
-import net.minecraft.client.gui.widget.TextFieldWidget;
+import net.minecraft.client.gui.components.EditBox;
 *///?}
 
 //? if >=1.21.9 {
@@ -32,15 +31,15 @@ public class ManageServerAddressMixin {
     private EditBox ipEdit;
     //?} else {
     /*@Shadow
-    private TextFieldWidget addressField;
+    private EditBox addressField;
     *///?}
 
     @Inject(method = "init", at = @At("TAIL"))
     private void streamhider$maskAddress(CallbackInfo ci) {
         //? if >=1.21 {
-        ((MaskedField) this.ipEdit).streamhider$setMask(text -> Hider.masksAddressFields() ? 0 : -1);
+        this.ipEdit.streamhider$setMask(text -> Hider.masksAddressFields() ? 0 : -1);
         //?} else {
-        /*((MaskedField) this.addressField).streamhider$setMask(text -> Hider.masksAddressFields() ? 0 : -1);
+        /*this.addressField.streamhider$setMask(text -> Hider.masksAddressFields() ? 0 : -1);
         *///?}
     }
 }

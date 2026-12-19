@@ -1,6 +1,7 @@
 package dev.deftu.streamhider.mixin;
 
 import dev.deftu.streamhider.Hider;
+import net.minecraft.client.gui.components.DebugScreenOverlay;
 import org.spongepowered.asm.mixin.Mixin;
 import org.spongepowered.asm.mixin.injection.At;
 
@@ -8,7 +9,6 @@ import org.spongepowered.asm.mixin.injection.At;
 import com.llamalad7.mixinextras.injector.wrapoperation.Operation;
 import com.llamalad7.mixinextras.injector.wrapoperation.WrapOperation;
 import dev.deftu.streamhider.redact.DebugLines;
-import net.minecraft.client.gui.components.DebugScreenOverlay;
 import net.minecraft.client.gui.components.debug.DebugScreenEntry;
 //?} else {
 /*import com.llamalad7.mixinextras.injector.ModifyReturnValue;
@@ -23,18 +23,8 @@ import net.minecraft.resources.Identifier;
 //?} else if >=1.21.9 {
 /*import net.minecraft.resources.ResourceLocation;
 *///?}
-//? if >=1.21.9 {
-//?} else if >=1.21 {
-/*import net.minecraft.client.gui.components.DebugScreenOverlay;
-*///?} else {
-/*import net.minecraft.client.gui.overlay.DebugOverlay;
-*///?}
 
-//? if >=1.21 {
 @Mixin(DebugScreenOverlay.class)
-//?} else {
-/*@Mixin(DebugOverlay.class)
-*///?}
 public class DebugOverlayMixin {
     //? if >=26.4 {
     /*// Needs the entry id and has to skip the lookup, which no allocation-free injector allows.

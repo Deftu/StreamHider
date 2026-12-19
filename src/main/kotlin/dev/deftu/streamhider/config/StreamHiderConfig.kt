@@ -40,7 +40,10 @@ object StreamHiderConfig : KtConfig("streamhider.json", StreamHider.NAME, Catego
 
     var toggleKey by keybind(
         name = "Toggle key",
-        def = KeybindHelper.builder().key(InputConstants.KEY_F10).action { pressed: Boolean -> if (pressed) StreamHider.toggle(); true }.build(),
+        def = KeybindHelper.builder().key(InputConstants.KEY_F10).action { pressed: Boolean ->
+            if (pressed) StreamHider.toggle()
+            true
+        }.build(),
         description = "Turns hiding on or off straight away.",
         category = GENERAL,
         subcategory = GENERAL,
@@ -73,8 +76,13 @@ object StreamHiderConfig : KtConfig("streamhider.json", StreamHider.NAME, Catego
     )
     var customName by text(name = "Custom name", def = "You", description = "Shown instead of your username and your nicknames. Up to 16 characters.", category = NAMES, subcategory = "You", regex = ".{1,$MAX_NAME_LENGTH}")
     var nicknames by Provider(
-        "", "Your nicknames", "Nicknames you use on servers. New ones are added for you when a server says you're nicked.", NAMES, "You",
-        String::class.java, Visualizer { prop -> NameListEditor(prop, "Add a nickname", "No nicknames yet.") },
+        "",
+        "Your nicknames",
+        "Nicknames you use on servers. New ones are added for you when a server says you're nicked.",
+        NAMES,
+        "You",
+        String::class.java,
+        Visualizer { prop -> NameListEditor(prop, "Add a nickname", "No nicknames yet.") },
     ).fullWidth()
     var detectNicknames by switch(name = "Add nicknames from chat", def = true, description = "Adds a nickname to your list when a server says \"You are now nicked as\" or \"Your nickname is now\".", category = NAMES, subcategory = "You")
     var ownSkin by dropdown(
@@ -88,8 +96,13 @@ object StreamHiderConfig : KtConfig("streamhider.json", StreamHider.NAME, Catego
     )
 
     var alts by Provider(
-        "", "Other accounts", "Usernames of your other accounts. They're hidden even when other players aren't.", NAMES, "Other accounts",
-        String::class.java, Visualizer { prop -> NameListEditor(prop, "Add a username", "No other accounts yet.") },
+        "",
+        "Other accounts",
+        "Usernames of your other accounts. They're hidden even when other players aren't.",
+        NAMES,
+        "Other accounts",
+        String::class.java,
+        Visualizer { prop -> NameListEditor(prop, "Add a username", "No other accounts yet.") },
     ).fullWidth()
     var altName by text(name = "Shown as", def = "Alt", description = "The name your other accounts get. A second one becomes Alt 2, and so on.", category = NAMES, subcategory = "Other accounts")
 
@@ -111,15 +124,26 @@ object StreamHiderConfig : KtConfig("streamhider.json", StreamHider.NAME, Catego
     var hideGroupChat by switch(name = "Hide party and guild chat", def = false, description = "Replaces party, guild and officer chat with a note that a message arrived.", category = CHAT, subcategory = CHAT)
 
     var customRules by Provider(
-        "", "Words to hide", "Anything else you want hidden, like your real name or socials. Turn on Regex for patterns, like phone numbers. Your rules are only saved on this computer.", CUSTOM, CUSTOM,
-        String::class.java, Visualizer { prop -> RuleListEditor(prop) },
+        "",
+        "Words to hide",
+        "Anything else you want hidden, like your real name or socials. Turn on Regex for patterns, like phone numbers. Your rules are only saved on this computer.",
+        CUSTOM,
+        CUSTOM,
+        String::class.java,
+        Visualizer { prop -> RuleListEditor(prop) },
     ).fullWidth()
 
     init {
         hideIf(::customName) { nameMode != OwnName.CUSTOM }
         hideIf(::otherPrefix) { !hideOthers }
-        addCallback(::nameMode) { refreshHidden(); false }
-        addCallback(::hideOthers) { refreshHidden(); false }
+        addCallback(::nameMode) {
+            refreshHidden()
+            false
+        }
+        addCallback(::hideOthers) {
+            refreshHidden()
+            false
+        }
     }
 
     private fun refreshHidden() {
