@@ -19,7 +19,7 @@ import net.minecraft.client.resources.PlayerSkin;
 *///?} else {
 /*import com.llamalad7.mixinextras.injector.wrapmethod.WrapMethod;
 import com.llamalad7.mixinextras.injector.wrapoperation.Operation;
-import net.minecraft.client.entity.living.player.ClientPlayerEntity;
+import net.minecraft.client.player.AbstractClientPlayer;
 import net.minecraft.client.resource.skin.DefaultSkinUtils;
 import net.minecraft.resources.ResourceLocation;
 *///?}
@@ -43,7 +43,7 @@ public abstract class ClientPlayerSkinMixin {
     }
 }
 //?} else {
-/*@Mixin(value = ClientPlayerEntity.class, priority = 2000)
+/*@Mixin(value = AbstractClientPlayer.class, priority = 2000)
 public abstract class ClientPlayerSkinMixin {
     @ModifyReturnValue(method = "getSkinTextureLocation()Lnet/minecraft/resources/ResourceLocation;", at = @At("RETURN"))
     private ResourceLocation streamhider$keepDefaultSkin(ResourceLocation skin) {
@@ -64,12 +64,12 @@ public abstract class ClientPlayerSkinMixin {
 
     @Unique
     private UUID streamhider$id() {
-        return ((ClientPlayerEntity) (Object) this).getUuid();
+        return ((AbstractClientPlayer) (Object) this).getUuid();
     }
 
     @Unique
     private boolean streamhider$showsDefault() {
-        ClientPlayerEntity self = (ClientPlayerEntity) (Object) this;
+        AbstractClientPlayer self = (AbstractClientPlayer) (Object) this;
         return Hider.skinFor(self.getUuid(), self.getGameProfile().getName()) == SkinMode.DEFAULT;
     }
 }
