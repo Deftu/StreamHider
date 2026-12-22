@@ -22,6 +22,7 @@ import net.minecraft.client.multiplayer.PlayerInfo;
 import net.minecraft.client.multiplayer.PlayerInfo;
 import net.minecraft.client.resource.skin.DefaultSkinUtils;
 import net.minecraft.resources.ResourceLocation;
+import org.jspecify.annotations.Nullable;
 *///?}
 
 @Mixin(PlayerInfo.class)
@@ -41,43 +42,43 @@ public class PlayerInfoMixin {
         return OwnSkin.swap(this, this.profile.getId(), this.profile.getName(), skin);
     }
     *///?}
-       //? if <1.21 {
-       /*@ModifyReturnValue(method = "getSkinTexture", at = @At("RETURN"))
-       private ResourceLocation streamhider$swapSkin(ResourceLocation skin) {
-           SkinMode mode = Hider.skinFor(this.profile.getId(), this.profile.getName());
-           if (mode == SkinMode.REAL) {
-               OwnSkin.request();
-               ResourceLocation own = OwnSkin.getSkin();
-               return own != null ? own : skin;
-           }
-           if (mode == SkinMode.DEFAULT) {
-               return DefaultSkinUtils.getDefaultSkin(this.profile.getId());
-           }
-           return skin;
-       }
+    //? if <1.21 {
+    /*@ModifyReturnValue(method = "getSkinTexture", at = @At("RETURN"))
+    private ResourceLocation streamhider$swapSkin(ResourceLocation skin) {
+        SkinMode mode = Hider.skinFor(this.profile.getId(), this.profile.getName());
+        if (mode == SkinMode.REAL) {
+            OwnSkin.request();
+            ResourceLocation own = OwnSkin.getSkin();
+            return own != null ? own : skin;
+        }
+        if (mode == SkinMode.DEFAULT) {
+            return DefaultSkinUtils.getDefaultSkin(this.profile.getId());
+        }
+        return skin;
+    }
 
-       @ModifyReturnValue(method = "getModelType", at = @At("RETURN"))
-       private String streamhider$swapModel(String model) {
-           SkinMode mode = Hider.skinFor(this.profile.getId(), this.profile.getName());
-           if (mode == SkinMode.REAL) {
-               return OwnSkin.getSkin() != null ? OwnSkin.getModel() : model;
-           }
-           if (mode == SkinMode.DEFAULT) {
-               return DefaultSkinUtils.getDefaultModelType(this.profile.getId());
-           }
-           return model;
-       }
+    @ModifyReturnValue(method = "getModelType", at = @At("RETURN"))
+    private @Nullable String streamhider$swapModel(@Nullable String model) {
+        SkinMode mode = Hider.skinFor(this.profile.getId(), this.profile.getName());
+        if (mode == SkinMode.REAL) {
+            return OwnSkin.getSkin() != null ? OwnSkin.getModel() : model;
+        }
+        if (mode == SkinMode.DEFAULT) {
+            return DefaultSkinUtils.getDefaultModelType(this.profile.getId());
+        }
+        return model;
+    }
 
-       @ModifyReturnValue(method = "getCapeTexture", at = @At("RETURN"))
-       private ResourceLocation streamhider$swapCape(ResourceLocation cape) {
-           SkinMode mode = Hider.skinFor(this.profile.getId(), this.profile.getName());
-           if (mode == SkinMode.REAL) {
-               return OwnSkin.getSkin() != null ? OwnSkin.getCape() : cape;
-           }
-           if (mode == SkinMode.DEFAULT) {
-               return null;
-           }
-           return cape;
-       }
-       *///?}
+    @ModifyReturnValue(method = "getCapeTexture", at = @At("RETURN"))
+    private @Nullable ResourceLocation streamhider$swapCape(@Nullable ResourceLocation cape) {
+        SkinMode mode = Hider.skinFor(this.profile.getId(), this.profile.getName());
+        if (mode == SkinMode.REAL) {
+            return OwnSkin.getSkin() != null ? OwnSkin.getCape() : cape;
+        }
+        if (mode == SkinMode.DEFAULT) {
+            return null;
+        }
+        return cape;
+    }
+    *///?}
 }

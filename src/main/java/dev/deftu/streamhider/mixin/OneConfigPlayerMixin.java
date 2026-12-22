@@ -4,6 +4,7 @@ import com.llamalad7.mixinextras.injector.ModifyReturnValue;
 import dev.deftu.streamhider.Hider;
 import dev.deftu.streamhider.redact.SkinMode;
 import java.util.UUID;
+import org.jspecify.annotations.Nullable;
 import org.spongepowered.asm.mixin.Mixin;
 import org.spongepowered.asm.mixin.Pseudo;
 import org.spongepowered.asm.mixin.Unique;
@@ -19,7 +20,7 @@ import net.minecraft.client.resources.DefaultPlayerSkin;
 @Mixin(targets = "org.polyfrost.oneconfig.api.platform.v1.internal.PlayerPlatformImpl", remap = false)
 public class OneConfigPlayerMixin {
     @ModifyReturnValue(method = "displayName", at = @At("RETURN"))
-    private String streamhider$hideDisplayName(String name) {
+    private @Nullable String streamhider$hideDisplayName(@Nullable String name) {
         return Hider.string(name);
     }
 
@@ -57,7 +58,7 @@ public class OneConfigPlayerMixin {
     }
 
     @ModifyReturnValue(method = "displayCapeTexture", at = @At("RETURN"))
-    private String streamhider$hideCape(String texture, UUID id) {
+    private @Nullable String streamhider$hideCape(@Nullable String texture, UUID id) {
         return streamhider$showsDefault(id) ? null : texture;
     }
 

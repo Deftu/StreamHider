@@ -11,6 +11,7 @@ import net.minecraft.client.gui.Font;
 import net.minecraft.util.FormattedCharSequence;
 //?} else {
 /*import net.minecraft.client.gui.Font;
+import org.jspecify.annotations.Nullable;
 import org.spongepowered.asm.mixin.injection.At;
 import org.spongepowered.asm.mixin.injection.ModifyVariable;
 *///?}
@@ -64,7 +65,7 @@ public class GuiTextMixin {
     }
     *///?} else {
     /*@ModifyVariable(method = "draw(Ljava/lang/String;FFIZ)I", at = @At("HEAD"), argsOnly = true)
-    private String streamhider$hideString(String text) {
+    private @Nullable String streamhider$hideString(@Nullable String text) {
         return Hider.string(text);
     }
     *///?}

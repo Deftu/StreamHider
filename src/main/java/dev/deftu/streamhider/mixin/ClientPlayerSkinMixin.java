@@ -22,6 +22,7 @@ import com.llamalad7.mixinextras.injector.wrapoperation.Operation;
 import net.minecraft.client.player.AbstractClientPlayer;
 import net.minecraft.client.resource.skin.DefaultSkinUtils;
 import net.minecraft.resources.ResourceLocation;
+import org.jspecify.annotations.Nullable;
 *///?}
 
 // Skin and cosmetic mods change the player's skin after the player list hands it over. PolyPlus,
@@ -57,7 +58,7 @@ public abstract class ClientPlayerSkinMixin {
 
     // PolyPlus wraps this whole method for its capes, so only a wrapper of our own runs after it.
     @WrapMethod(method = "getCapeTextureLocation")
-    private ResourceLocation streamhider$hideCape(Operation<ResourceLocation> original) {
+    private @Nullable ResourceLocation streamhider$hideCape(Operation<ResourceLocation> original) {
         ResourceLocation cape = original.call();
         return this.streamhider$showsDefault() ? null : cape;
     }

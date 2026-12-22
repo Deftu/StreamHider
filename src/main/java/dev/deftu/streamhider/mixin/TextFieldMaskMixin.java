@@ -5,6 +5,7 @@ import com.llamalad7.mixinextras.injector.wrapoperation.WrapOperation;
 import dev.deftu.streamhider.game.FieldMask;
 import dev.deftu.streamhider.game.MaskedField;
 import dev.deftu.streamhider.game.Stars;
+import org.jspecify.annotations.Nullable;
 import org.spongepowered.asm.mixin.Mixin;
 import org.spongepowered.asm.mixin.Shadow;
 import org.spongepowered.asm.mixin.Unique;
@@ -34,7 +35,7 @@ public abstract class TextFieldMaskMixin implements MaskedField {
     *///?}
 
     @Unique
-    private FieldMask streamhider$mask;
+    private @Nullable FieldMask streamhider$mask;
 
     @Override
     public void streamhider$setMask(FieldMask mask) {

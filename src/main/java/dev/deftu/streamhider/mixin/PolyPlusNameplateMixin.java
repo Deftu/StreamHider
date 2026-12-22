@@ -1,6 +1,7 @@
 package dev.deftu.streamhider.mixin;
 
 import dev.deftu.streamhider.Hider;
+import org.jspecify.annotations.Nullable;
 import org.spongepowered.asm.mixin.Mixin;
 import org.spongepowered.asm.mixin.Pseudo;
 import org.spongepowered.asm.mixin.injection.At;
@@ -19,12 +20,12 @@ import net.minecraft.util.FormattedCharSequence;
 @Mixin(targets = "org.polyfrost.polyplus.client.nameplate.render.NameTagLayout", remap = false)
 public class PolyPlusNameplateMixin {
     @ModifyVariable(method = "scan", at = @At("HEAD"), argsOnly = true)
-    private FormattedCharSequence streamhider$hideText(FormattedCharSequence text) {
+    private @Nullable FormattedCharSequence streamhider$hideText(@Nullable FormattedCharSequence text) {
         return StyledText.sequence(text);
     }
 
     @ModifyVariable(method = "scan", at = @At("HEAD"), argsOnly = true)
-    private String streamhider$hideProfileName(String profileName) {
+    private @Nullable String streamhider$hideProfileName(@Nullable String profileName) {
         return Hider.string(profileName);
     }
 }
@@ -33,12 +34,12 @@ public class PolyPlusNameplateMixin {
 @Mixin(targets = "org.polyfrost.polyplus.client.nameplate.render.NameTagText", remap = false)
 public class PolyPlusNameplateMixin {
     @ModifyVariable(method = "layout", at = @At("HEAD"), argsOnly = true, ordinal = 0)
-    private String streamhider$hideText(String text) {
+    private @Nullable String streamhider$hideText(@Nullable String text) {
         return Hider.string(text);
     }
 
     @ModifyVariable(method = "layout", at = @At("HEAD"), argsOnly = true, ordinal = 1)
-    private String streamhider$hideProfileName(String profileName) {
+    private @Nullable String streamhider$hideProfileName(@Nullable String profileName) {
         return Hider.string(profileName);
     }
 }

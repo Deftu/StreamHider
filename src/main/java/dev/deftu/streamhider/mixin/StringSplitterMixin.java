@@ -6,6 +6,7 @@ import dev.deftu.streamhider.game.StyledText;
 import net.minecraft.client.StringSplitter;
 import net.minecraft.network.chat.FormattedText;
 import net.minecraft.util.FormattedCharSequence;
+import org.jspecify.annotations.Nullable;
 import org.spongepowered.asm.mixin.Mixin;
 import org.spongepowered.asm.mixin.injection.At;
 import org.spongepowered.asm.mixin.injection.ModifyVariable;
@@ -13,22 +14,22 @@ import org.spongepowered.asm.mixin.injection.ModifyVariable;
 @Mixin(StringSplitter.class)
 public class StringSplitterMixin {
     @ModifyVariable(method = "stringWidth(Ljava/lang/String;)F", at = @At("HEAD"), argsOnly = true)
-    private String streamhider$hideString(String text) {
+    private @Nullable String streamhider$hideString(@Nullable String text) {
         return Hider.string(text);
     }
 
     @ModifyVariable(method = "stringWidth(Lnet/minecraft/network/chat/FormattedText;)F", at = @At("HEAD"), argsOnly = true)
-    private FormattedText streamhider$hideText(FormattedText text) {
+    private @Nullable FormattedText streamhider$hideText(@Nullable FormattedText text) {
         return StyledText.text(text);
     }
 
     @ModifyVariable(method = "stringWidth(Lnet/minecraft/util/FormattedCharSequence;)F", at = @At("HEAD"), argsOnly = true)
-    private FormattedCharSequence streamhider$hideSequence(FormattedCharSequence text) {
+    private @Nullable FormattedCharSequence streamhider$hideSequence(@Nullable FormattedCharSequence text) {
         return StyledText.sequence(text);
     }
 
     @ModifyVariable(method = "splitLines(Lnet/minecraft/network/chat/FormattedText;ILnet/minecraft/network/chat/Style;Ljava/util/function/BiConsumer;)V", at = @At("HEAD"), argsOnly = true)
-    private FormattedText streamhider$hideWrapped(FormattedText text) {
+    private @Nullable FormattedText streamhider$hideWrapped(@Nullable FormattedText text) {
         return StyledText.text(text);
     }
 }

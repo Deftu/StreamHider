@@ -5,6 +5,7 @@ import dev.deftu.streamhider.Hider;
 import dev.deftu.streamhider.redact.SkinMode;
 import java.util.UUID;
 import org.polyfrost.compose.render.PolyBitmap;
+import org.jspecify.annotations.Nullable;
 import org.spongepowered.asm.mixin.Mixin;
 import org.spongepowered.asm.mixin.Pseudo;
 import org.spongepowered.asm.mixin.Shadow;
@@ -23,7 +24,7 @@ public abstract class OneConfigHeadMixin {
     }
 
     @ModifyReturnValue(method = "localPlayerName", at = @At("RETURN"))
-    private String streamhider$hideName(String name) {
+    private @Nullable String streamhider$hideName(@Nullable String name) {
         return Hider.string(name);
     }
 }

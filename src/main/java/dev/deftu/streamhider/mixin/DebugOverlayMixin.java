@@ -10,6 +10,7 @@ import com.llamalad7.mixinextras.injector.wrapoperation.Operation;
 import com.llamalad7.mixinextras.injector.wrapoperation.WrapOperation;
 import dev.deftu.streamhider.redact.DebugLines;
 import net.minecraft.client.gui.components.debug.DebugScreenEntry;
+import org.jspecify.annotations.Nullable;
 //?} else {
 /*import com.llamalad7.mixinextras.injector.ModifyReturnValue;
 import dev.deftu.streamhider.redact.DebugLines;
@@ -30,7 +31,7 @@ public class DebugOverlayMixin {
     /*// Needs the entry id and has to skip the lookup, which no allocation-free injector allows.
     // Only runs while the debug screen is open.
     @WrapOperation(method = "extractRenderState", at = @At(value = "INVOKE", target = "Lnet/minecraft/core/Registry;getValue(Lnet/minecraft/resources/ResourceKey;)Ljava/lang/Object;"))
-    private Object streamhider$hideLocationEntries(Registry<?> registry, ResourceKey<?> key, Operation<Object> original) {
+    private @Nullable Object streamhider$hideLocationEntries(Registry<?> registry, ResourceKey<?> key, Operation<Object> original) {
         if (Hider.hidesDebugLocation() && DebugLines.INSTANCE.hidesEntry(key.identifier().getPath())) return null;
         return original.call(registry, key);
     }
@@ -38,7 +39,7 @@ public class DebugOverlayMixin {
     // Needs the entry id and has to skip the lookup, which no allocation-free injector allows.
     // Only runs while the debug screen is open.
     @WrapOperation(method = "extractRenderState", at = @At(value = "INVOKE", target = "Lnet/minecraft/client/gui/components/debug/DebugScreenEntries;getEntry(Lnet/minecraft/resources/Identifier;)Lnet/minecraft/client/gui/components/debug/DebugScreenEntry;"))
-    private DebugScreenEntry streamhider$hideLocationEntries(Identifier id, Operation<DebugScreenEntry> original) {
+    private @Nullable DebugScreenEntry streamhider$hideLocationEntries(Identifier id, Operation<DebugScreenEntry> original) {
         if (Hider.hidesDebugLocation() && DebugLines.INSTANCE.hidesEntry(id.getPath())) return null;
         return original.call(id);
     }
@@ -46,7 +47,7 @@ public class DebugOverlayMixin {
     /*// Needs the entry id and has to skip the lookup, which no allocation-free injector allows.
     // Only runs while the debug screen is open.
     @WrapOperation(method = "render", at = @At(value = "INVOKE", target = "Lnet/minecraft/client/gui/components/debug/DebugScreenEntries;getEntry(Lnet/minecraft/resources/Identifier;)Lnet/minecraft/client/gui/components/debug/DebugScreenEntry;"))
-    private DebugScreenEntry streamhider$hideLocationEntries(Identifier id, Operation<DebugScreenEntry> original) {
+    private @Nullable DebugScreenEntry streamhider$hideLocationEntries(Identifier id, Operation<DebugScreenEntry> original) {
         if (Hider.hidesDebugLocation() && DebugLines.INSTANCE.hidesEntry(id.getPath())) return null;
         return original.call(id);
     }
@@ -54,7 +55,7 @@ public class DebugOverlayMixin {
     /*// Needs the entry id and has to skip the lookup, which no allocation-free injector allows.
     // Only runs while the debug screen is open.
     @WrapOperation(method = "render", at = @At(value = "INVOKE", target = "Lnet/minecraft/client/gui/components/debug/DebugScreenEntries;getEntry(Lnet/minecraft/resources/ResourceLocation;)Lnet/minecraft/client/gui/components/debug/DebugScreenEntry;"))
-    private DebugScreenEntry streamhider$hideLocationEntries(ResourceLocation id, Operation<DebugScreenEntry> original) {
+    private @Nullable DebugScreenEntry streamhider$hideLocationEntries(ResourceLocation id, Operation<DebugScreenEntry> original) {
         if (Hider.hidesDebugLocation() && DebugLines.INSTANCE.hidesEntry(id.getPath())) return null;
         return original.call(id);
     }
