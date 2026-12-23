@@ -8,6 +8,7 @@ deps.oneconfig = "1.12.1"
 
 publish.modrinth = "3hvXol1B"
 publish.curseforge = "1877058"
+publish.github = "Deftu/StreamHider"
 
 ["1.21.1"]
 mod.mc_compat = ">=1.21 <=1.21.1"
