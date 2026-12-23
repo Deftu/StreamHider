@@ -8,7 +8,9 @@ import dev.deftu.streamhider.redact.SkinMode
 import org.polyfrost.oneconfig.api.config.v1.KtConfig
 import org.polyfrost.oneconfig.api.config.v1.Property
 import org.polyfrost.oneconfig.api.config.v1.Visualizer
+import org.polyfrost.oneconfig.api.platform.v1.DesktopHelper
 import org.polyfrost.oneconfig.api.ui.v1.keybind.KeybindHelper
+import java.net.URI
 //? if <1.9 {
 /*import org.polyfrost.oneconfig.internal.legacy.InputConstants
 *///?} else {
@@ -22,6 +24,7 @@ object StreamHiderConfig : KtConfig("streamhider.json", StreamHider.NAME, Catego
     private const val LOCATION = "Location"
     private const val CHAT = "Chat"
     private const val CUSTOM = "Custom"
+    private const val SUPPORT = "Support"
 
     // Matches Minecraft's username limit, so the swapped name takes about as much room as a real one.
     const val MAX_NAME_LENGTH = 16
@@ -132,6 +135,46 @@ object StreamHiderConfig : KtConfig("streamhider.json", StreamHider.NAME, Catego
         String::class.java,
         Visualizer { prop -> RuleListEditor(prop) },
     ).fullWidth()
+
+    val openDiscord by button(
+        name = "Discord",
+        text = "Join",
+        description = "Get help or suggest features.",
+        category = SUPPORT,
+        subcategory = SUPPORT,
+    ) { DesktopHelper.browse(URI("https://go.deftu.dev/discord")) }
+
+    val reportBug by button(
+        name = "Report a bug",
+        text = "Open",
+        description = "Open an issue on GitHub.",
+        category = SUPPORT,
+        subcategory = SUPPORT,
+    ) { DesktopHelper.browse(URI("https://github.com/Deftu/StreamHider/issues")) }
+
+    val copyDebugInfo by button(
+        name = "Debug info",
+        text = "Copy",
+        description = "Copies your versions and mod list, so you can paste them into a bug report.",
+        category = SUPPORT,
+        subcategory = SUPPORT,
+    ) { DebugInfo.copy() }
+
+    val openKofi by button(
+        name = "Ko-fi",
+        text = "Open",
+        description = "Leave a tip if you enjoy the mod.",
+        category = SUPPORT,
+        subcategory = SUPPORT,
+    ) { DesktopHelper.browse(URI("https://go.deftu.dev/kofi")) }
+
+    val moreMods by button(
+        name = "More of my mods",
+        text = "Open",
+        description = "See my other mods on Modrinth.",
+        category = SUPPORT,
+        subcategory = SUPPORT,
+    ) { DesktopHelper.browse(URI("https://go.deftu.dev/modrinth")) }
 
     init {
         hideIf(::customName) { nameMode != OwnName.CUSTOM }
