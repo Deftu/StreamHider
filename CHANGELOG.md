@@ -7,9 +7,12 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [1.1.1] - 2026-12-24
+
 ### Fixed
 
 - Your skin now updates after switching accounts in game.
+- On 1.21 and newer, you keep the skin the server sent if your own fails to download.
 
 ## [1.1.0] - 2026-12-24
 
