@@ -37,5 +37,12 @@
     },
     "breaks": {
         "polyplus": "<2.6.2"
+    },
+    "custom": {
+        "modmenu": {
+            "links": {
+                "modmenu.discord": "https://discord.gg/ubpYRpUknB"
+            }
+        }
     }
 }
