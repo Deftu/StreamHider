@@ -1,5 +1,6 @@
 package dev.deftu.streamhider.game
 
+import com.mojang.authlib.GameProfile
 import dev.deftu.streamhider.Hider
 import dev.deftu.streamhider.redact.SkinMode
 import java.util.UUID
@@ -14,15 +15,16 @@ import net.minecraft.client.Minecraft
 import net.minecraft.client.resources.DefaultPlayerSkin
 import net.minecraft.client.resources.PlayerSkin
 *///?} else {
-/*import com.mojang.authlib.GameProfile
-import com.mojang.authlib.minecraft.MinecraftProfileTexture
+/*import com.mojang.authlib.minecraft.MinecraftProfileTexture
 import net.minecraft.client.Minecraft
+import net.minecraft.client.Session
 import net.minecraft.client.resource.skin.SkinManager
 import net.minecraft.resources.ResourceLocation
 *///?}
 
 object OwnSkin {
     //? if >=1.21 {
+    private var lookupProfile: GameProfile? = null
     private var lookup: Supplier<PlayerSkin>? = null
 
     /**
@@ -38,21 +40,25 @@ object OwnSkin {
 
     @JvmStatic
     fun skin(): PlayerSkin? {
-        lookup?.let { return it.get() }
         val minecraft = Minecraft.getInstance()
-        val created = runCatching {
-            //? if >=1.21.9 {
-            minecraft.skinManager.createLookup(minecraft.gameProfile, false)
-            //?} else {
-            /*minecraft.skinManager.lookupInsecure(minecraft.gameProfile)
-            *///?}
-        }.getOrNull() ?: return null
-        lookup = created
-        return created.get()
+        val profile = minecraft.gameProfile
+        // Keep the skin the server sent if the profile failed to download
+        if (!profile.properties.containsKey("textures")) return null
+        if (profile !== lookupProfile) {
+            lookup = runCatching {
+                //? if >=1.21.9 {
+                minecraft.skinManager.createLookup(profile, false)
+                //?} else {
+                /*minecraft.skinManager.lookupInsecure(profile)
+                *///?}
+            }.getOrNull()
+            lookupProfile = profile
+        }
+        return lookup?.get()
     }
     //?} else {
     /*@Volatile
-    private var requested = false
+    private var session: Session? = null
 
     @JvmStatic
     @Volatile
@@ -71,15 +77,18 @@ object OwnSkin {
 
     @JvmStatic
     fun request() {
-        if (requested) return
-        requested = true
         val minecraft = Minecraft.getInstance()
-        val session = minecraft.getSession().getProfile()
+        val current = minecraft.getSession()
+        if (current === session) return
+        val account = current.getProfile()
         // Offline sessions have no UUID, and the skin manager needs one.
-        val id = session.getId() ?: minecraft.player?.getUuid() ?: run { requested = false; return }
-        val profile = GameProfile(id, session.getName())
-        profile.getProperties().putAll(minecraft.getProfileProperties())
-        minecraft.getSkinManager().register(profile, SkinManager.SkinTextureCallback { type, location, texture ->
+        val id = account.getId() ?: minecraft.player?.getUuid() ?: return
+        session = current
+        skin = null
+        model = null
+        cape = null
+        minecraft.getSkinManager().register(GameProfile(id, account.getName()), SkinManager.SkinTextureCallback { type, location, texture ->
+            if (session !== current) return@SkinTextureCallback
             when (type) {
                 MinecraftProfileTexture.Type.SKIN -> {
                     model = texture.getMetadata("model") ?: "default"
